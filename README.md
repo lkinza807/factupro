@@ -1,6 +1,7 @@
 # FactuPro — facturation électronique pour PME (XML · SOAP · REST)
 
-Mini-projet « Architecture SOA et services web » — LSI3, Faculté des Sciences de Sfax, 2026-2027.
+Mini-projet « Architecture SOA et services web » — LSI3
+Réalisé par : Kinza lajnef et Eya mechim
 
 FactuPro permet de **créer, suivre et exporter des factures électroniques** (format XML inspiré de TEIF/El Fatoora)
 avec une interface simple, et d'**échanger automatiquement** ces factures avec les systèmes de clients et comptables.
