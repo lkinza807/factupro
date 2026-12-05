@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>tn.sfax.fss</groupId>
+  <artifactId>factupro-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>FactuPro (parent)</name>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Versions identiques à celles du cours -->
+    <jakarta.ws.version>4.0.0</jakarta.ws.version>
+    <jaxws.rt.version>4.0.2</jaxws.rt.version>
+    <jakarta.jws.version>3.0.0</jakarta.jws.version>
+    <jakarta.bind.version>4.0.0</jakarta.bind.version>
+    <jaxb.runtime.version>4.0.2</jaxb.runtime.version>
+    <jakarta.rs.version>3.1.0</jakarta.rs.version>
+    <jersey.version>3.1.4</jersey.version>
+    <jakarta.persistence.version>3.1.0</jakarta.persistence.version>
+    <hibernate.version>6.4.4.Final</hibernate.version>
+    <mysql.version>8.3.0</mysql.version>
+  </properties>
+    <dependencies>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>21.0.2</version>
+            <scope>compile</scope>
+        </dependency>
+      <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-controls</artifactId>
+        <version>21.0.2</version>
+        <scope>compile</scope>
+      </dependency>
+    </dependencies>
+
+    <!-- Le client JavaFX n'est PAS dans la liste par défaut : sa compilation génère le proxy
+         SOAP (wsimport) et exige que le serveur SOAP soit démarré. Voir README. -->
+  <modules>
+    <module>factupro-xml</module>
+    <module>factupro-core</module>
+    <module>factupro-soap-server</module>
+    <module>factupro-rest</module>
+    <module>factupro-client</module>
+  </modules>
+</project>

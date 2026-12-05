@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>tn.sfax.fss</groupId>
+    <artifactId>factupro-parent</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>factupro-core</artifactId>
+  <name>FactuPro - Modèle (JPA + JAXB) et couche métier</name>
+
+  <dependencies>
+    <!-- JAXB : conversion objets métier <-> XML (chapitre 5) -->
+    <dependency>
+      <groupId>jakarta.xml.bind</groupId>
+      <artifactId>jakarta.xml.bind-api</artifactId>
+      <version>${jakarta.bind.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.glassfish.jaxb</groupId>
+      <artifactId>jaxb-runtime</artifactId>
+      <version>${jaxb.runtime.version}</version>
+    </dependency>
+    <!-- JPA : annotations seulement (l'implémentation Hibernate est dans factupro-rest) -->
+    <dependency>
+      <groupId>jakarta.persistence</groupId>
+      <artifactId>jakarta.persistence-api</artifactId>
+      <version>${jakarta.persistence.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.10.2</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <resources>
+      <!-- Embarque le XSD du dossier xml/ sous /xsd/facture.xsd (source unique) -->
+      <resource>
+        <directory>${project.basedir}/../xml</directory>
+        <includes><include>facture.xsd</include></includes>
+        <targetPath>xsd</targetPath>
+      </resource>
+    </resources>
+  </build>
+</project>

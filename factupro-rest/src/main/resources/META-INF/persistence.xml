@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+  <persistence-unit name="FactuProPU" transaction-type="RESOURCE_LOCAL">
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+    <class>factupro.model.Client</class>
+    <class>factupro.model.Facture</class>
+    <class>factupro.model.LigneFacture</class>
+    <exclude-unlisted-classes>true</exclude-unlisted-classes>
+    <properties>
+      <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+      <!-- Valeurs par défaut ; surchargeables par les variables d'environnement
+           FACTUPRO_DB_URL, FACTUPRO_DB_USER, FACTUPRO_DB_PASSWORD (voir JpaUtil). -->
+      <property name="jakarta.persistence.jdbc.url"
+                value="jdbc:mysql://localhost:3306/factupro?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true"/>
+      <property name="jakarta.persistence.jdbc.user" value="root"/>
+      <property name="jakarta.persistence.jdbc.password" value=""/>
+      <!-- Le dialecte MySQL est détecté automatiquement par Hibernate 6 -->
+      <property name="hibernate.hbm2ddl.auto" value="update"/>
+      <property name="hibernate.show_sql" value="true"/>
+    </properties>
+  </persistence-unit>
+</persistence>

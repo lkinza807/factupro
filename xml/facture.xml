@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FactuPro : échantillon de factures (format inspiré de TEIF / El Fatoora, simplifié) -->
+<?xml-stylesheet type="text/xsl" href="facture.xsl"?>
+<factures xmlns="http://factupro.sfax.tn/facture"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://factupro.sfax.tn/facture facture.xsd">
+  <facture numero="FAC-2026-0001" statut="PAYEE">
+    <dateEmission>2026-01-15</dateEmission>
+    <dateEcheance>2026-02-14</dateEcheance>
+    <devise>TND</devise>
+    <client>
+      <nom>Atelier Sfax Meuble</nom>
+      <matriculeFiscal>1234567A</matriculeFiscal>
+      <email>compta@sfaxmeuble.tn</email>
+      <adresse>Route de Tunis km 4, Sfax</adresse>
+    </client>
+    <lignes>
+      <ligne>
+        <description>Développement site vitrine</description>
+        <quantite>1</quantite>
+        <prixUnitaireHT>1500.000</prixUnitaireHT>
+        <tauxTva>19</tauxTva>
+      </ligne>
+      <ligne>
+        <description>Hébergement annuel</description>
+        <quantite>1</quantite>
+        <prixUnitaireHT>240.000</prixUnitaireHT>
+        <tauxTva>19</tauxTva>
+      </ligne>
+    </lignes>
+    <totalHT>1740.000</totalHT>
+    <totalTva>330.600</totalTva>
+    <timbreFiscal>1.000</timbreFiscal>
+    <totalTTC>2071.600</totalTTC>
+  </facture>
+  <facture numero="FAC-2026-0002" statut="PAYEE">
+    <dateEmission>2026-03-02</dateEmission>
+    <dateEcheance>2026-04-01</dateEcheance>
+    <devise>TND</devise>
+    <client>
+      <nom>Cabinet Ben Ali Conseil</nom>
+      <matriculeFiscal>7654321B</matriculeFiscal>
+      <email>contact@benali-conseil.tn</email>
+      <adresse>12 Rue Habib Bourguiba, Sfax</adresse>
+    </client>
+    <lignes>
+      <ligne>
+        <description>Audit comptable mensuel</description>
+        <quantite>3</quantite>
+        <prixUnitaireHT>400.000</prixUnitaireHT>
+        <tauxTva>19</tauxTva>
+      </ligne>
+    </lignes>
+    <totalHT>1200.000</totalHT>
+    <totalTva>228.000</totalTva>
+    <timbreFiscal>1.000</timbreFiscal>
+    <totalTTC>1429.000</totalTTC>
+  </facture>
+  <facture numero="FAC-2026-0003" statut="EMISE">
+    <dateEmission>2026-10-05</dateEmission>
+    <dateEcheance>2026-11-04</dateEcheance>
+    <devise>TND</devise>
+    <client>
+      <nom>Pharmacie Ennour</nom>
+      <matriculeFiscal>2468135C</matriculeFiscal>
+      <email>pharmacie.ennour@mail.tn</email>
+      <adresse>Avenue Hedi Chaker, Sfax</adresse>
+    </client>
+    <lignes>
+      <ligne>
+        <description>Formation Excel (journée)</description>
+        <quantite>2</quantite>
+        <prixUnitaireHT>350.000</prixUnitaireHT>
+        <tauxTva>19</tauxTva>
+      </ligne>
+      <ligne>
+        <description>Manuel de formation</description>
+        <quantite>5</quantite>
+        <prixUnitaireHT>25.000</prixUnitaireHT>
+        <tauxTva>7</tauxTva>
+      </ligne>
+    </lignes>
+    <totalHT>825.000</totalHT>
+    <totalTva>141.750</totalTva>
+    <timbreFiscal>1.000</timbreFiscal>
+    <totalTTC>967.750</totalTTC>
+  </facture>
+  <facture numero="FAC-2026-0004" statut="EMISE">
+    <dateEmission>2026-11-20</dateEmission>
+    <dateEcheance>2026-12-20</dateEcheance>
+    <devise>TND</devise>
+    <client>
+      <nom>Atelier Sfax Meuble</nom>
+      <matriculeFiscal>1234567A</matriculeFiscal>
+      <email>compta@sfaxmeuble.tn</email>
+      <adresse>Route de Tunis km 4, Sfax</adresse>
+    </client>
+    <lignes>
+      <ligne>
+        <description>Maintenance application</description>
+        <quantite>4</quantite>
+        <prixUnitaireHT>180.500</prixUnitaireHT>
+        <tauxTva>19</tauxTva>
+      </ligne>
+    </lignes>
+    <totalHT>722.000</totalHT>
+    <totalTva>137.180</totalTva>
+    <timbreFiscal>1.000</timbreFiscal>
+    <totalTTC>860.180</totalTTC>
+  </facture>
+  <facture numero="FAC-2026-0005" statut="BROUILLON">
+    <dateEmission>2026-12-01</dateEmission>
+    <dateEcheance>2026-12-31</dateEcheance>
+    <devise>TND</devise>
+    <client>
+      <nom>Medina Tech SARL</nom>
+      <matriculeFiscal>1357924D/A/M/000</matriculeFiscal>
+      <email>finance@medinatech.tn</email>
+      <adresse>Technopole de Sfax, Route de Gremda</adresse>
+    </client>
+    <lignes>
+      <ligne>
+        <description>Consultation technique (jours)</description>
+        <quantite>1.5</quantite>
+        <prixUnitaireHT>300.000</prixUnitaireHT>
+        <tauxTva>19</tauxTva>
+      </ligne>
+      <ligne>
+        <description>Frais de déplacement</description>
+        <quantite>1</quantite>
+        <prixUnitaireHT>60.000</prixUnitaireHT>
+        <tauxTva>13</tauxTva>
+      </ligne>
+    </lignes>
+    <totalHT>510.000</totalHT>
+    <totalTva>93.300</totalTva>
+    <timbreFiscal>1.000</timbreFiscal>
+    <totalTTC>604.300</totalTTC>
+  </facture>
+  <facture numero="FAC-2026-0006" statut="ANNULEE">
+    <dateEmission>2026-06-10</dateEmission>
+    <dateEcheance>2026-07-10</dateEcheance>
+    <devise>TND</devise>
+    <client>
+      <nom>Cabinet Ben Ali Conseil</nom>
+      <matriculeFiscal>7654321B</matriculeFiscal>
+      <email>contact@benali-conseil.tn</email>
+      <adresse>12 Rue Habib Bourguiba, Sfax</adresse>
+    </client>
+    <lignes>
+      <ligne>
+        <description>Mission de conseil (annulée)</description>
+        <quantite>2</quantite>
+        <prixUnitaireHT>500.000</prixUnitaireHT>
+        <tauxTva>19</tauxTva>
+      </ligne>
+    </lignes>
+    <totalHT>1000.000</totalHT>
+    <totalTva>190.000</totalTva>
+    <timbreFiscal>1.000</timbreFiscal>
+    <totalTTC>1191.000</totalTTC>
+  </facture>
+</factures>

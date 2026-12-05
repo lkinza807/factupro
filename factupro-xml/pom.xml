@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>tn.sfax.fss</groupId>
+    <artifactId>factupro-parent</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>factupro-xml</artifactId>
+  <name>FactuPro - A1 : XML, XSD, XPath (JAXP)</name>
+
+  <!-- Aucune dépendance : JAXP fait partie du JDK. -->
+
+  <build>
+    <resources>
+      <!-- Les fichiers XML/XSD/XSL sont à la racine du dépôt (dossier xml/) : source unique. -->
+      <resource>
+        <directory>${project.basedir}/../xml</directory>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.2.0</version>
+        <configuration>
+          <mainClass>factupro.xml.DemoXml</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

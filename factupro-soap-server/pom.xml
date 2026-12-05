@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>tn.sfax.fss</groupId>
+    <artifactId>factupro-parent</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>factupro-soap-server</artifactId>
+  <name>FactuPro - Service SOAP (Jakarta XML Web Services + JAXB)</name>
+
+  <dependencies>
+    <dependency>
+      <groupId>tn.sfax.fss</groupId>
+      <artifactId>factupro-core</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <!-- Dépendances du chapitre 3 -->
+    <dependency>
+      <groupId>jakarta.xml.ws</groupId>
+      <artifactId>jakarta.xml.ws-api</artifactId>
+      <version>${jakarta.ws.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.sun.xml.ws</groupId>
+      <artifactId>jaxws-rt</artifactId>
+      <version>${jaxws.rt.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.jws</groupId>
+      <artifactId>jakarta.jws-api</artifactId>
+      <version>${jakarta.jws.version}</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Lancement : mvn exec:java  (équivalent d'un « Run » de ServeurJWS) -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.2.0</version>
+        <configuration>
+          <mainClass>factupro.serveur.ServeurJWS</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

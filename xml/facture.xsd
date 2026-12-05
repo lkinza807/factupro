@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FactuPro - Schéma XSD de la facture électronique (A1).
+  Format simplifié, inspiré de TEIF (El Fatoora / TTN). Il valide :
+    - la STRUCTURE (ordre et cardinalité des éléments),
+    - les VALEURS (types xs:date, xs:decimal, énumérations, patterns, bornes),
+    - l'UNICITÉ du numéro de facture (xs:unique).
+  Ce même fichier est embarqué dans factupro-core (/xsd/facture.xsd) et utilisé
+  par le service SOAP pour valider les échanges.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://factupro.sfax.tn/facture"
+           xmlns:f="http://factupro.sfax.tn/facture"
+           targetNamespace="http://factupro.sfax.tn/facture"
+           elementFormDefault="qualified">
+
+  <!-- ===================== Types simples (restrictions) ===================== -->
+
+  <xs:simpleType name="NumeroFactureType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="FAC-[0-9]{4}-[0-9]{4}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StatutType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="BROUILLON"/>
+      <xs:enumeration value="EMISE"/>
+      <xs:enumeration value="PAYEE"/>
+      <xs:enumeration value="ANNULEE"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Matricule fiscal tunisien (simplifié) : 7 chiffres + lettre de contrôle,
+       éventuellement suivi de /A/M/000 (code TVA / catégorie / n° établissement) -->
+  <xs:simpleType name="MatriculeFiscalType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{7}[A-Z](/[ABDNP]/[MPCNE]/[0-9]{3})?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EmailType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DeviseType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Montants en dinars : 3 décimales (millimes), jamais négatifs -->
+  <xs:simpleType name="MontantType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:totalDigits value="15"/>
+      <xs:fractionDigits value="3"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="QuantiteType">
+    <xs:restriction base="xs:decimal">
+      <xs:minExclusive value="0"/>
+      <xs:totalDigits value="12"/>
+      <xs:fractionDigits value="3"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Taux de TVA en vigueur en Tunisie : 0 (exonéré), 7, 13 ou 19 % -->
+  <xs:simpleType name="TauxTvaType">
+    <xs:restriction base="xs:decimal">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="7"/>
+      <xs:enumeration value="13"/>
+      <xs:enumeration value="19"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TexteCourtType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="2"/>
+      <xs:maxLength value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===================== Types complexes ===================== -->
+
+  <xs:complexType name="ClientType">
+    <xs:sequence>
+      <xs:element name="nom" type="TexteCourtType"/>
+      <xs:element name="matriculeFiscal" type="MatriculeFiscalType"/>
+      <xs:element name="email" type="EmailType" minOccurs="0"/>
+      <xs:element name="adresse" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="LigneType">
+    <xs:sequence>
+      <xs:element name="description" type="TexteCourtType"/>
+      <xs:element name="quantite" type="QuantiteType"/>
+      <xs:element name="prixUnitaireHT" type="MontantType"/>
+      <xs:element name="tauxTva" type="TauxTvaType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="FactureType">
+    <xs:sequence>
+      <xs:element name="dateEmission" type="xs:date"/>
+      <xs:element name="dateEcheance" type="xs:date"/>
+      <xs:element name="devise" type="DeviseType"/>
+      <xs:element name="client" type="ClientType"/>
+      <xs:element name="lignes">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ligne" type="LigneType" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="totalHT" type="MontantType"/>
+      <xs:element name="totalTva" type="MontantType"/>
+      <xs:element name="timbreFiscal" type="MontantType"/>
+      <xs:element name="totalTTC" type="MontantType"/>
+    </xs:sequence>
+    <xs:attribute name="numero" type="NumeroFactureType" use="required"/>
+    <xs:attribute name="statut" type="StatutType" use="required"/>
+  </xs:complexType>
+
+  <!-- ===================== Éléments racines ===================== -->
+
+  <!-- Une facture seule (échange SOAP unitaire) -->
+  <xs:element name="facture" type="FactureType"/>
+
+  <!-- Un lot de factures (export comptable) ; le numéro doit être unique -->
+  <xs:element name="factures">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="facture" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+    <xs:unique name="numeroUnique">
+      <xs:selector xpath="f:facture"/>
+      <xs:field xpath="@numero"/>
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>
